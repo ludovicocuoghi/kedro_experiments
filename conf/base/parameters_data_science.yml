@@ -1,0 +1,19 @@
+model_options:
+  test_size: 0.2
+  target_col: "Exited"
+  random_state: 42
+  
+  lgbm_params:
+    objective: "binary"
+    metric: "auc"
+    boosting_type: "gbdt"
+    random_state: 42
+    is_unbalance: true
+    max_depth: 5
+    n_estimators: 100
+    verbosity: -1
+    n_jobs: -1
+    stopping_rounds: 5
+
+  eval_params:
+    pred_threshold: 0.6
