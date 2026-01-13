@@ -1,6 +1,6 @@
 from kedro.pipeline import Node, Pipeline
 
-from .nodes import split_data, train_model, evaluate_model
+from .nodes import split_data, optimize_hyperparameters, train_final_model, evaluate_model
 
 
 def create_pipeline(**kwargs) -> Pipeline:
@@ -13,10 +13,16 @@ def create_pipeline(**kwargs) -> Pipeline:
                 name = "split_data_node",
             ),
             Node(
-                func=train_model,
-                inputs=["X_train","X_val","y_train","y_val", "params:model_options"],
+                func=optimize_hyperparameters,
+                inputs=["X_train", "y_train", "params:model_options"],
+                outputs="best_hyperparameters",
+                name="optimize_hyperparameters_node",
+            ),
+            Node(
+                func=train_final_model,
+                inputs=["X_train", "X_val", "y_train", "y_val", "best_hyperparameters", "params:model_options"],
                 outputs="churn_classifier",
-                name="train_model_node",
+                name="train_final_model_node",
             ),
             Node(
                 func=evaluate_model,

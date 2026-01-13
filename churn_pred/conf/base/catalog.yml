@@ -56,9 +56,22 @@ churn_classifier:
   filepath: data/06_models/churn_classifier.pickle
   versioned: true
 
+best_hyperparameters:
+  type: kedro_datasets.json.JSONDataset
+  filepath: data/06_models/best_hyperparameters.json
+  versioned: true
+
 reporting_pr_curve:
   type: kedro_datasets.matplotlib.MatplotlibDataset
   filepath: data/08_reporting/pr_curve.png
+
+reporting_confusion_matrix:
+  type: kedro_datasets.matplotlib.MatplotlibDataset
+  filepath: data/08_reporting/confusion_matrix.png
+
+reporting_metrics_summary:
+  type: kedro_datasets.matplotlib.MatplotlibDataset
+  filepath: data/08_reporting/metrics_summary.png
 
 reporting_lift_and_gain_charts:
   type: kedro_datasets.matplotlib.MatplotlibDataset

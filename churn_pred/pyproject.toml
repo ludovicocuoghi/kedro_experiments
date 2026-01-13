@@ -20,6 +20,8 @@ dependencies = [
     "kedro-viz>=6.7.0",
     "scikit-learn~=1.5.1",
     "seaborn~=0.12.1",
+    "lightgbm>=4.6.0",
+    "optuna>=3.5.0",
 ]
 
 [project.scripts]
